@@ -1,4 +1,5 @@
-The following page will guide you through the SolRDF quick installation. We assume you already have Java (7), Maven (3.x) and git on your system.
+The following page will guide you through the SolRDF quick installation. 
+I assume you already have **Java** (7), **Maven** (3.x) and **git** on your system.
 
 1. Checkout the project 
 Open a new shell and type the following:
