@@ -16,7 +16,7 @@ Open a new shell and type the following:
 The very first time you run this command a lot of things will be downloaded, Solr included.
 At the end you should see sheomething like this:
 ```
-[INFO] [EmbeddedLocalContainer] Jetty 7.6.15.v20140411 Embedded started on port [8080]
+[INFO] Jetty 7.6.15.v20140411 Embedded started on port [8080]
 [INFO] Press Ctrl-C to stop the container...
 ```
 [SolRDF](http://127.0.0.1:8080/solr/#/store) is up and running! Now let's add some data. Open a new shell and type the following
