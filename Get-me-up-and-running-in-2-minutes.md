@@ -23,7 +23,7 @@ At the end you should see sheomething like this:
 ```
 # curl -v http://localhost:8080/solr/store/update?commit=true \ 
   -H "Content-Type: application/n-triples" \
-  --data-binary @/tmp/solrdf/solrdf/src/sample-data/bsbm-generated-dataset.nt
+  --data-binary @/tmp/solrdf-download/solrdf/src/sample-data/bsbm-generated-dataset.nt
 ```
 Ok, you just added (about) [5000 triples](http://127.0.0.1:8080/solr/#/store). Now, it's time to execute some query:
 ```
