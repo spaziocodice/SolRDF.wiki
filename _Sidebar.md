@@ -1,3 +1,5 @@
-[Home] (Home)  
-[User Guide](User Guide)  
-[Developer Guide](Developer Guide)  
+* [Home] (Home)  
+* [User Guide](User Guide)    
+  *  [Get me up and running] (User Guide#get-me-up-and-running)  
+  *  [Add Data] (User Guide#add-data)  
+* [Developer Guide](Developer Guide)  
