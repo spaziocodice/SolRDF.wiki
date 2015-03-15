@@ -35,15 +35,13 @@ Ok, you just added (about) [5000 triples](http://127.0.0.1:8080/solr/#/store).
 SolRDF is a fully compliant SPARQL 1.1. endpoint. In order to issue a query just run a query like this:
 ```
 # curl "http://127.0.0.1:8080/solr/store/sparql" \
-  --data-urlencode "**q=SELECT * WHERE { ?s ?p ?o } LIMIT 10**" \
-  -H "Accept: **application/sparql-results+json**"
+  --data-urlencode "q=SELECT * WHERE { ?s ?p ?o } LIMIT 10" \
+  -H "Accept: application/sparql-results+json"
   
 Or  
   
 # curl "http://127.0.0.1:8080/solr/store/sparql" \
   --data-urlencode "**q=SELECT * WHERE { ?s ?p ?o } LIMIT 10**" \
-  -H "Accept: **application/sparql-results+xml**"
-
-...
+  -H "Accept: application/sparql-results+xml"
 
 ```
