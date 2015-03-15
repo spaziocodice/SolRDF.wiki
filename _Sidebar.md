@@ -1,3 +1,3 @@
 [Home] (Home)  
-[User Guide](User_Guide)  
-[Developer Guide](Developer_Guide)  
+[User Guide](User Guide)  
+[Developer Guide](Developer Guide)  
