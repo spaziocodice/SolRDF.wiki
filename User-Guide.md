@@ -50,10 +50,10 @@ If the request contains a valid SPARQL query and at least one of the parameters 
 
 Parameter | Description | Reference
 ----|------|----
-rows | The maximum number of results that will be returned in response. In case of negative or invalid value it defaults to 10. | [http://wiki.apache.org/solr/CommonQueryParameters#rows](http://wiki.apache.org/solr/CommonQueryParameters#rows)  
-start | The start offset in the complete result set. In case of negative or invalid value it defaults to 0.  | [http://wiki.apache.org/solr/CommonQueryParameters#start](http://wiki.apache.org/solr/CommonQueryParameters#start)
-facet | A boolean value that enables or disables (default) faceting | [https://wiki.apache.org/solr/SimpleFacetParameters#facet](https://wiki.apache.org/solr/SimpleFacetParameters#facet)
-facet.field | The name of the field which should be treated as a facet. In case of multiple fields, the parameter can be repeated in the request | [https://wiki.apache.org/solr/SimpleFacetParameters#facet.field](https://wiki.apache.org/solr/SimpleFacetParameters#facet.field) 
+rows | The maximum number of results that will be returned in response. In case of negative or invalid value it defaults to 10. | [Solr Wiki (rows)](http://wiki.apache.org/solr/CommonQueryParameters#rows)  
+start | The start offset in the complete result set. In case of negative or invalid value it defaults to 0.  | [Solr Wiki (start)](http://wiki.apache.org/solr/CommonQueryParameters#start)
+facet | A boolean value that enables or disables (default) faceting | [Solr Wiki (facet)](https://wiki.apache.org/solr/SimpleFacetParameters#facet)
+facet.field | The name of the field which should be treated as a facet. In case of multiple fields, the parameter can be repeated in the request | [Solr Wiki (facet.field)](https://wiki.apache.org/solr/SimpleFacetParameters#facet.field) 
 
 For more information about Solr query and facet parameters see here [1] and here [2]. Remember that only parameters listed in the table above are "supported". Hopefully I will gradually all the other parameters. 
 
@@ -68,8 +68,8 @@ When SolRDF runs in Hybrid mode, it will produce a response like this:
 		<int name="rows">2</int>
 		<int name="start">100</int>
 		<str name="query">SELECT *
-			WHERE
-			{ ?s <http://www.w3.org/1999/02/22-rdf-syntax-ns#type> ?o}
+		   WHERE
+		   { ?s <http://www.w3.org/1999/02/22-rdf-syntax-ns#type> ?o}
 		</str>
 	</lst>
 	<result name="response" numFound="18176" start="100" maxScore="1.0">
@@ -101,9 +101,9 @@ When SolRDF runs in Hybrid mode, it will produce a response like this:
 	<lst name="facet_counts">
 		<lst name="facet_queries" />
 		<lst name="facet_fields">
-			<lst name="p">
-				<int name="<http://www.w3.org/1999/02/22-rdf-syntax-ns#type>">18176</int>
-			</lst>
+		    <lst name="p">
+			<int name="<http://www.w3.org/1999/02/22-rdf-syntax-ns#type>">18176</int>
+		    </lst>
 		</lst>
 		<lst name="facet_dates" />
 		<lst name="facet_ranges" />
