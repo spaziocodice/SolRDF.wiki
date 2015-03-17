@@ -3,6 +3,7 @@
   *  [Get me up and running] (User Guide#get-me-up-and-running)  
   *  [Add Data] (User Guide#add-data)  
   *  [SPARQL 1.1. endpoint] (User Guide#sparql-11-endpoint)
+  *  [Pseudo-Graph Store Protocol support] (User Guide#pseudo-graph-store-protocol-support)
   *  [Hybrid mode] (User Guide#hybrid-mode)
 * [Developer Guide](Developer Guide)
   *  [Schema] (Schema) 
