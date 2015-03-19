@@ -110,7 +110,7 @@ When SolRDF runs in Hybrid mode, it will produce a response like this:
 	</lst>
 </response>
 ```
-# Pseudo-Graph Store Protocol support
+# Pseudo-Graph Store HTTP Protocol support
 SolRDF supports a subset of the SPARQL 1.1 Graph Store HTTP Protocol specs [3].  The protocol describes a set of HTTP operations for managing a collection of RDF graphs:
 
 HTTP METHOD | Description | Supported by SolRDF
