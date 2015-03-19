@@ -110,6 +110,51 @@ When SolRDF runs in Hybrid mode, it will produce a response like this:
 	</lst>
 </response>
 ```
+# Pseudo-Graph Store Protocol support
+SolRDF supports a subset of the SPARQL 1.1 Graph Store HTTP Protocol specs [3].  The protocol describes a set of HTTP operations for managing a collection of RDF graphs:
+
+HTTP METHOD | Description | Supported by SolRDF
+----|------|----
+GET | Retrieves the content of a graph (named or default) | Yes
+POST | Adds data to a given graph (named or default) | Yes
+PUT | Replaces data of a given graph (named or default) | No
+DELETE | Deletes a given graph (named or default) | No
+
+PUT and DELETE requests are not supported because in Solr those HTTP methods are reserved for REST operations related with schema and configuration. As consequence of that a custom handler (in this case Sparql11GraphStoreProtocolHandler) won't never get a chance to be notified in case of PUT or DELETE requests.
+
+The target graph in HTTP requests is indicated by means of "graph" or "default" parameters. Some examples:
+
+Request | Named Graph | Default Graph
+----|------|----
+` /rdf-graph-store?default ` | No | Yes
+` /rdf-graph-store ` | No | Yes
+` /rdf-graph-store?graph=http://a.b.c ` | Yes | No
+
+As you can see, in case of absence, the request is supposed to refer to the default graph.  
+
+## GET
+A request that uses the HTTP GET method will retrieve an RDF payload that is a serialization of a given graph. Some example:
+```
+> curl "http://localhost:8080/solr/store/rdf-graph-store   
+> curl "http://localhost:8080/solr/store/rdf-graph-store?default
+> curl "http://localhost:8080/solr/store/rdf-graph-store?graph=http://a.b.c
+```
+## POST
+A request that uses the HTTP POST method will add an RDF payload to a given graph. Some example:
+```
+> curl -X POST "http://localhost:8080/solr/store/rdf-graph-store \
+       -H "Content-Type: application/n-triples" \
+       --data-binary @/path/to/your/datafile.nt
+
+> curl -X POST "http://localhost:8080/solr/store/rdf-graph-store?default
+       -H "Content-Type: application/n-triples" \
+       --data-binary @/path/to/your/datafile.nt
+
+> curl -X POST "http://localhost:8080/solr/store/rdf-graph-store?graph=http://a.b.c
+       -H "Content-Type: application/n-triples" \
+       --data-binary @/path/to/your/datafile.nt
+```
     
-[1] http://wiki.apache.org/solr/CommonQueryParameters     
-[2] https://wiki.apache.org/solr/SimpleFacetParameters
+[1] http://wiki.apache.org/solr/CommonQueryParameters      
+[2] https://wiki.apache.org/solr/SimpleFacetParameters   
+[3] http://www.w3.org/TR/sparql11-http-rdf-update
