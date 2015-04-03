@@ -14,7 +14,7 @@
 [3. Developer Guide](Developer Guide)     
 &nbsp;&nbsp;[3.1 Solr Configuration] (Schema)  
 &nbsp;&nbsp;&nbsp;&nbsp;[3.1.1 Schema] (Schema)  
-&nbsp;&nbsp;&nbsp;&nbsp;[3.1.2 solrconfig.xml] (Schema) 
+&nbsp;&nbsp;&nbsp;&nbsp;[3.1.2 solrconfig.xml] (Schema)    
 &nbsp;&nbsp;[3.3 Components] (Components)   
 &nbsp;&nbsp;&nbsp;&nbsp;[3.3.1 Stream Loader] (Stream Loader)   
 &nbsp;&nbsp;&nbsp;&nbsp;[3.3.2 Query Parser] (Query Parser)   
