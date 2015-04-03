@@ -51,13 +51,13 @@ SolRDF (field) faceting:
 The query will select all objects having an author as value, and then faceting will use those values. The same concept can be applied to range faceting.  
 The following table illustrates a comparison between Solr and SolRDF faceting capabilities:
 
-| Solr | SolRDF|   
-|----|----|    
-|Facet Fields|Facet Fields|   
-|Facet Queries||
-| |Facet Fields Queries|   
-|Facet Ranges||      
-||Facet Ranges Queries|      
+| Solr | SolRDF| Tracking issue |  
+|----|----|---|    
+|Facet Fields|Facet Fields| N.A.|   
+|Facet Queries|| N.A.|
+| |Facet Fields Queries|[#47](/agazzarini/SolRDF/issues/47) (Not yet committed in master)|   
+|Facet Ranges|| N.A.|
+||Facet Ranges Queries|[#28](/agazzarini/SolRDF/issues/28) (Not yet committed in master)|      
     
 The next sections will describe and detail the several kinds of faceting capabilities of SolRDF.    
 
@@ -67,9 +67,6 @@ TBD
 TBD
 ## Facet Ranges Queries
 TBD
-
-
-
     
 [1] https://cwiki.apache.org/confluence/display/solr/Faceting   
 [2] https://wiki.apache.org/solr/SolrFacetingOverview 
