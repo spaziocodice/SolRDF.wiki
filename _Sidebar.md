@@ -5,7 +5,7 @@
 &nbsp;&nbsp;[2.3 RDF Mode] (RDF Mode)   
 &nbsp;&nbsp;&nbsp;&nbsp;[2.3.1 SPARQL 1.1 Query] (User Guide#sparql-11-endpoint)   
 &nbsp;&nbsp;&nbsp;&nbsp;[2.3.2 SPARQL 1.1 Update] (User Guide#sparql-11-endpoint)   
-&nbsp;&nbsp;&nbsp;&nbsp;[2.3.3 Pseudo-Graph Store Protocol] (User Guide#pseudo-graph-store-http-protocol-support)   
+&nbsp;&nbsp;&nbsp;&nbsp;[2.3.3 Graph Store Protocol] (User Guide#pseudo-graph-store-http-protocol-support)   
 &nbsp;&nbsp;[2.4 Hybrid mode] (User Guide#hybrid-mode)    
 &nbsp;&nbsp;&nbsp;&nbsp;[2.4.1 Faceted search] (Faceted search)   
 &nbsp;&nbsp;&nbsp;&nbsp;[2.4.2 Facet fields] (Faceted search#facet-fields)   
