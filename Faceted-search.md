@@ -1,5 +1,4 @@
-_"Faceted search, also called faceted navigation or faceted browsing, is a technique for accessing information organized according to a faceted classification system, allowing users to explore a collection of information by applying multiple filters.   
-A faceted classification system classifies each information element along multiple explicit dimensions, called facets, enabling the classifications to be accessed and ordered in multiple ways rather than in a single, pre-determined, taxonomic order."_      
+_"Faceted search, also called faceted navigation or faceted browsing, is a technique for accessing information organized according to a faceted classification system, allowing users to explore a collection of information by applying multiple filters."_      
 _(Source: Wikipedia)_
 
 Apache Solr built-in faceting capabilities are nicely described in the official Solr Reference Guide [1] or in the Solr Wiki [2].       
@@ -49,14 +48,28 @@ SolRDF (field) faceting:
 ```
 &facet=true&facet.field.q=p:<http://purl.org/dc/elements/1.1/creator>
 ```   
-The query will select all objects having an author as value, and then faceting will use those values. The same concept can be applied to range faceting. That's the reason some concept on Solr faceting have a corresponding counterpart in SolRDF, as illustrated in the following table:   
+The query will select all objects having an author as value, and then faceting will use those values. The same concept can be applied to range faceting.  
+The following table illustrates a comparison between Solr and SolRDF faceting capabilities:
 
 | Solr | SolRDF|   
 |----|----|    
-|Facet fields|Facet fields queries (although plain facet fields are supported) |   
-|Facet ranges|Facet ranges queries|      
+|Facet Fields|Facet Fields|   
+|Facet Queries||
+| |Facet Fields Queries|   
+|Facet Ranges||      
+||Facet Ranges Queries|      
     
 The next sections will describe and detail the several kinds of faceting capabilities of SolRDF.    
+
+## Facet Fields
+TBD
+## Facet Fields Queries
+TBD
+## Facet Ranges Queries
+TBD
+
+
+
     
 [1] https://cwiki.apache.org/confluence/display/solr/Faceting   
 [2] https://wiki.apache.org/solr/SolrFacetingOverview 
