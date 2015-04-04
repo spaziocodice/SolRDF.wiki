@@ -33,20 +33,25 @@ A "book" entity would be represented in the following way:
     ...
 ```
 A faceted search makes sense only when the target aggregation field or criteria leads to a literal value, a number, something that can be aggregated and classified. That's the reason you will see, in a traditional Solr schema that indexes books, a request like this:
-```
-&facet=true&facet.field=year&facet.field=subject&facet.field=author 
+```Java
+facet=true
+&facet.field=year
+&facet.field=subject
+&facet.field=author 
 ```
 In the example above, we are requesting facets for three fields: year, subject and author. In SolRDF we don't have such "dedicated" fields like year or author, but we always have s,p,o and an optional c.   
 Faceting on s, p and c, although perfectly possible using plain Solr facet fields (e.g. facet.field=s&facet.field=p), doesn't make much sense because they are always URI or blank nodes. Instead, the field where faceting reveals its power is the object (o). But again, asking for plain faceting on "o" field (i.e. facet.field=o), will result in a facet that aggregates apples and bananas: each object represents a different meaning, it could have a different domain and data-type.  We need a way to identify a given range of objects.      
 In RDF, what determines the range of the object of a given triple, is the second member, the predicate. So instead of indicating what is the target field of a given facet, we will indicate a query that selects a given range of objects values. An example will be surely more clear.
 
 Solr (field) faceting:
-```
-&facet=true&facet.field=author
+```Java
+facet=true
+&facet.field=author
 ```
 SolRDF (field) faceting:
-```
-&facet=true&facet.field.q=p:<http://purl.org/dc/elements/1.1/creator>
+```Java
+facet=true
+&facet.field.q=p:<http://purl.org/dc/elements/1.1/creator>
 ```   
 The query will select all objects having an author as value, and then faceting will use those values. The same concept can be applied to range faceting.  
 The following table illustrates a comparison between Solr and SolRDF faceting capabilities:
@@ -91,7 +96,35 @@ q=SELECT * WHERE {?s ?p ?o}
 &facet.prefix=<http://purl.org/dc/elements/1.1  
 ```
 ## Facet Fields Queries
-TBD
+Facet field queries have basically the same meaning of facet fields: the only difference is that, instead on indicating a target field, faceting is always done on the **o**(bject) field, and you can indicate, with a query, which objects should my faceted. Some examples: 
+
+###### Example 1: field faceting on publishers
+```java
+q=SELECT * WHERE {?s ?p ?o}
+&rows=0  
+&facet=true  
+&facet.field.q=p:<http://purl.org/dc/elements/1.1/publisher>
+&facet  
+```
+###### Example 2: field faceting on names (authors and contributors)
+
+```java
+q=SELECT * WHERE {?s ?p ?o}
+&rows=0  
+&facet=true  
+&facet.field.q=p:<http://purl.org/dc/elements/1.1/creator> OR p:<http://purl.org/dc/elements/1.1/contributor>  
+```
+###### Example 3: field faceting on relations belonging to a given resource
+```java
+q=SELECT * WHERE {?s ?p ?o}
+&rows=0  
+&facet=true  
+&facet.field.q=+s:<http://org.example#xyz> +p:<http://purl.org/dc/elements/1.1/relation>  
+```
+
+
+
+
 ## Facet Ranges Queries
 TBD
     
