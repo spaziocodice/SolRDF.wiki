@@ -96,7 +96,7 @@ q=SELECT * WHERE {?s ?p ?o}
 &facet.prefix=<http://purl.org/dc/elements/1.1  
 ```
 ## Facet Fields Queries
-Facet field queries have basically the same meaning of facet fields: the only difference is that, instead on indicating a target field, faceting is always done on the **o**(bject) field, and you can indicate, with a query, which objects should my faceted. Some examples: 
+Facet field queries have basically the same meaning of facet fields: the only difference is that, instead on indicating a target field, faceting is always done on the **o**(bject) field, and you can indicate, with a query, which objects will be faceted. Some examples: 
 
 ###### Example 1: field faceting on publishers
 ```java
@@ -112,7 +112,7 @@ q=SELECT * WHERE {?s ?p ?o}
 q=SELECT * WHERE {?s ?p ?o}
 &rows=0  
 &facet=true  
-&facet.field.q=p:<http://purl.org/dc/elements/1.1/creator> OR p:<http://purl.org/dc/elements/1.1/contributor>  
+&facet.field.q=p:<http://purl.org/dc/elements/1.1/creator> p:<http://purl.org/dc/elements/1.1/contributor>  
 ```
 ###### Example 3: field faceting on relations belonging to a given resource
 ```java
@@ -121,10 +121,6 @@ q=SELECT * WHERE {?s ?p ?o}
 &facet=true  
 &facet.field.q=+s:<http://org.example#xyz> +p:<http://purl.org/dc/elements/1.1/relation>  
 ```
-
-
-
-
 ## Facet Ranges Queries
 TBD
     
