@@ -1,0 +1,1 @@
+TBD: described how search works in hybrid mode (q=SPARQL, supported and not supported Solr query parameters) 
