@@ -62,7 +62,34 @@ The following table illustrates a comparison between Solr and SolRDF faceting ca
 The next sections will describe and detail the several kinds of faceting capabilities of SolRDF.    
 
 ## Facet Fields
-TBD
+Traditional field faceting is supported on SolRDF: you can have a field (remember: **s**,**p**,**o** or **c**) to be treated as a facet by means of the _facet.field_ parameter. All other parameters described in the Solr Reference Guide [1] are supported. Some examples:    
+
+###### Example 1: field faceting on predicates with a minimum count of 1 
+```java
+q=SELECT * WHERE {?s ?p ?o}  
+&rows=0  
+&facet=true  
+&facet.field=p  
+&facet.mincount=1    
+```
+###### Example 2: field faceting on subjects and predicates with a different minimum count  
+```java
+q=SELECT * WHERE {?s ?p ?o}  
+&rows=0  
+&facet=true  
+&facet.field=p  
+&facet.field=s  
+&f.s.facet.mincount=1  
+&f.p.facet.mincount=10   
+```
+###### Example 2: field faceting on predicates with a prefix (Dublin Core namespace) and minimum count constraints 
+```java
+q=SELECT * WHERE {?s ?p ?o}
+&rows=0  
+&facet=true  
+&facet.field=p  
+&facet.prefix=<http://purl.org/dc/elements/1.1  
+```
 ## Facet Fields Queries
 TBD
 ## Facet Ranges Queries
