@@ -284,6 +284,49 @@ You can also have more than one _facet.range.q_ parameter. In this case the face
     </lst>
     ... 
 ```
-    
+Aliasing is supported in the same way that has been described for Facet Objects Queries. The same request above with aliases would be:
+
+```Java
+facet.range.q.1=p:<http://a.b.c#start_year>
+&facet.range.q.alias.1=start_year_alias
+&facet.range.q.hint.1=num <-- optional as num(eric) is the default value
+&facet.range.start.1=2000
+&facet.range.end.1=2010
+&facet.range.gap.1=1
+&facet.range.q.2=p:<http://c.d.e#release_date>
+&facet.range.q.alias.2=release_date_alias
+&facet.range.q.hint.2=date
+&facet.range.start.2=2000-01-10T17:00:00Z
+&facet.range.end.2=2010-01-10T17:00:00Z
+&facet.range.gap.2=+1MONTH
+```
+Note in the response the aliases instead of the full queries:
+
+```xml
+<lst name="facet_ranges">
+    <lst name="start_year_alias">
+      <lst name="counts">
+          <int name="2000">3445</int>
+          <int name="2001">2862</int>
+          <int name="2002">2776</int>
+          <int name="2003">2865</int>
+          ...
+       </lst>
+       <int name="gap">1</int>
+       <int name="start">2000</int>
+       <int name="end">2010</int>
+    </lst>
+    <lst name="release_date_alias">
+      <lst name="counts">
+          <int name="2000-03-29T17:06:02Z">2516</int>
+          <int name="2001-04-03T21:30:00Z">1272</int>
+          ...
+       </lst>       <int name="gap">+1YEAR</int>
+       <int name="start">2000-01-10T17:00:00Z</int>
+       <int name="end">2010-01-10T17:00:00Z</int>
+    </lst>
+    ... 
+```
+
 [1] https://cwiki.apache.org/confluence/display/solr/Faceting   
 [2] https://wiki.apache.org/solr/SolrFacetingOverview 
