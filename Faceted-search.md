@@ -72,7 +72,6 @@ Traditional field faceting is supported on SolRDF: you can have a field (remembe
 ###### Example 1: field faceting on predicates with a minimum count of 1 
 ```java
 q=SELECT * WHERE {?s ?p ?o}  
-&rows=0  
 &facet=true  
 &facet.field=p  
 &facet.mincount=1    
@@ -80,7 +79,6 @@ q=SELECT * WHERE {?s ?p ?o}
 ###### Example 2: field faceting on subjects and predicates with a different minimum count  
 ```java
 q=SELECT * WHERE {?s ?p ?o}  
-&rows=0  
 &facet=true  
 &facet.field=p  
 &facet.field=s  
@@ -90,7 +88,6 @@ q=SELECT * WHERE {?s ?p ?o}
 ###### Example 2: field faceting on predicates with a prefix (Dublin Core namespace) and minimum count constraints 
 ```java
 q=SELECT * WHERE {?s ?p ?o}
-&rows=0  
 &facet=true  
 &facet.field=p  
 &facet.prefix=<http://purl.org/dc/elements/1.1  
@@ -104,7 +101,6 @@ Facet field queries have basically the same meaning of facet fields: the only di
 ###### Example 1: field faceting on publishers
 ```java
 q=SELECT * WHERE {?s ?p ?o}
-&rows=0  
 &facet=true  
 &facet.field.q=p:<http://purl.org/dc/elements/1.1/publisher>
 &facet  
@@ -113,22 +109,89 @@ q=SELECT * WHERE {?s ?p ?o}
 
 ```java
 q=SELECT * WHERE {?s ?p ?o}
-&rows=0  
 &facet=true  
-&facet.field.q=p:<http://purl.org/dc/elements/1.1/creator> p:<http://purl.org/dc/elements/1.1/contributor>  
+&facet.field.q=
+    p:<http://purl.org/dc/elements/1.1/creator> 
+    p:<http://purl.org/dc/elements/1.1/contributor>  
 ```
 ###### Example 3: field faceting on relations belonging to a given resource
 ```java
 q=SELECT * WHERE {?s ?p ?o}
-&rows=0  
 &facet=true  
-&facet.field.q=+s:<http://org.example#xyz> +p:<http://purl.org/dc/elements/1.1/relation>  
+&facet.field.q=
+    +s:<http://org.example#xyz> 
+    +p:<http://purl.org/dc/elements/1.1/relation>  
 ```
 
-The _facet.field.q_ parameter can be repeated, but in this case you must supply an alias for each query. In this way SolRDF will use that alias as the name of the facet:
+The _facet.field.q_ parameter can be repeated using an optional progressive number as suffix in the parameter name:  
 
-(TBD) 
+```java
+q=SELECT * WHERE {?s ?p ?o}
+&facet=true  
+&facet.field.q.1=p:<http://purl.org/dc/elements/1.1/creator> 
+&facet.field.q.2=p:<http://purl.org/dc/elements/1.1/language>  
+```
 
+or   
+
+```java
+q=SELECT * WHERE {?s ?p ?o}
+&facet=true  
+&facet.field.q=p:<http://purl.org/dc/elements/1.1/creator> 
+&facet.field.q=p:<http://purl.org/dc/elements/1.1/language>  
+```
+
+
+In this case you will get a facet for each query, keyed using the query itself: 
+
+```xml
+<lst name="facet_counts">
+ <lst name="facet_fields">
+   <lst name="p:<http://purl.org/dc/elements/1.1/creator>">
+     <int name="Ross, Karlint">12</int>
+     <int name="Earl, James">9</int>
+     <int name="Foo, John">9</int>
+     ...
+   </lst>
+   <lst name="p:<http://purl.org/dc/elements/1.1/language>">
+     <int name="en">3445</int>
+     <int name="de">2958</int>
+     <int name="it">2865</int>
+     ...
+   </lst>
+ </lst>
+</lst>
+```
+The suffix in the parameter name is not required, but it is useful to indicate an alias for each query:
+
+```java
+q=SELECT * WHERE {?s ?p ?o}
+&facet=true  
+&facet.field.q.1=p:<http://purl.org/dc/elements/1.1/creator> 
+&facet.field.q.2=p:<http://purl.org/dc/elements/1.1/language>  
+&facet.field.q.alias.1=creator 
+&facet.field.q.alias.2=language  
+```
+The response in this case will be (note that each facet is now associated with the alias):
+
+```xml
+<lst name="facet_counts">
+ <lst name="facet_fields">
+   <lst name="author">
+     <int name="Ross, Karlint">12</int>
+     <int name="Earl, James">9</int>
+     <int name="Foo, John">9</int>
+     ...
+   </lst>
+   <lst name="language">
+     <int name="en">3445</int>
+     <int name="de">2958</int>
+     <int name="it">2865</int>
+     ...
+   </lst>
+ </lst>
+</lst>
+```
 ## Facet Objects Ranges Queries
 > Please have a look at the progress status of this feature in issue [#28](/agazzarini/SolRDF/issues/28)
 TBD
