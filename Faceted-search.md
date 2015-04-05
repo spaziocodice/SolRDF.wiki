@@ -194,7 +194,35 @@ The response in this case will be (note that each facet is now associated with t
 ```
 ## Facet Objects Ranges Queries
 > Please have a look at the progress status of this feature in issue [#28](/agazzarini/SolRDF/issues/28)
-TBD
+
+Range faceting is described in the Solr Reference Guide [1] or in the Solr Wiki [2].  You can get this kind of facet on all fields that support range queries (e.g. dates and numerics).   
+A request like this:
+```Java
+facet.range=year
+&facet.range.start=2000
+&facet.range.end=2015
+&facet.range.gap=1
+```
+will produce a response like this:   
+
+```xml
+<lst name="facet_ranges">
+    <lst name="year">
+      <lst name="counts">
+          <int name="2000">3445</int>
+          <int name="2001">2862</int>
+          <int name="2002">2776</int>
+          <int name="2003">2865</int>
+          ...  
+       </lst>      
+       <int name="gap">1</int>
+       <int name="start">2000</int>
+       <int name="end">2010</int>
+    </lst>
+    ...
+```
+As briefly explained before, with semi-structured data like RDF we don't have "year" or "price" or whatever strictly dedicated field for representing a given concept: we always have
+ 
     
 [1] https://cwiki.apache.org/confluence/display/solr/Faceting   
 [2] https://wiki.apache.org/solr/SolrFacetingOverview 
