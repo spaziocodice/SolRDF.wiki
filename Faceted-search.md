@@ -66,10 +66,7 @@ The following table illustrates a comparison between Solr and SolRDF faceting ca
     
 The next sections will describe and detail the several kinds of faceting capabilities of SolRDF.    
 
-## Facet Fields
-
-> Please have a look at the progress status of this feature in issue [#47](/agazzarini/SolRDF/issues/47)
-
+## Facet Fields   
 Traditional field faceting is supported on SolRDF: you can have a field (remember: **s**,**p**,**o** or **c**) to be treated as a facet by means of the _facet.field_ parameter. All other parameters described in the Solr Reference Guide [1] are supported. Some examples:    
 
 ###### Example 1: field faceting on predicates with a minimum count of 1 
@@ -98,7 +95,10 @@ q=SELECT * WHERE {?s ?p ?o}
 &facet.field=p  
 &facet.prefix=<http://purl.org/dc/elements/1.1  
 ```
-## Facet Fields Queries
+## Facet Objects Queries
+
+> Please have a look at the progress status of this feature in issue [#47](/agazzarini/SolRDF/issues/47)
+
 Facet field queries have basically the same meaning of facet fields: the only difference is that, instead on indicating a target field, faceting is always done on the **o**(bject) field, and you can indicate, with a query, which objects will be faceted. Some examples: 
 
 ###### Example 1: field faceting on publishers
@@ -129,7 +129,7 @@ The _facet.field.q_ parameter can be repeated, but in this case you must supply 
 
 (TBD) 
 
-## Facet Ranges Queries
+## Facet Objects Ranges Queries
 > Please have a look at the progress status of this feature in issue [#28](/agazzarini/SolRDF/issues/28)
 TBD
     
