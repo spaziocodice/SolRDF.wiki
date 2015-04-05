@@ -221,8 +221,69 @@ will produce a response like this:
     </lst>
     ...
 ```
-As briefly explained before, with semi-structured data like RDF we don't have "year" or "price" or whatever strictly dedicated field for representing a given concept: we always have
+As briefly explained before, with semi-structured data like RDF we don't have "year" or "price" or whatever strictly dedicated field for representing a given concept; we always have 3 or 4 fields: 
+*    a **s**(ubject)
+*    a **p**(redicate)
+*    an **o**(bject) 
+*    and optionally a **c**(ontext)
  
+Requesting something like this:
+
+```Java
+facet.range=o
+```
+wouldn't work: we would mix apples and bananas. In addition, without knowing in advance the domain of the target value (e.g. integer, double, date) how could we express a valid _facet.range.start_, _facet.range.end_ and _facet.range.gap_?
+
+Range faceting for **s** or **p** or **c** attributes doesn't make any sense at all because the corresponding URI datatype (i.e. string) doesn't support range queries.  
+
+In order to enable range faceting on SolRDF, the default _FacetComponent_ has been replaced with a custom subclass that does something I called Objects Range Query Faceting, which is actually a mix between facet ranges and facet queries.
+
+* **Facet** because, of course, the final results are a set of facets
+* **Object** because faceting uses the o(bject) field
+* **Range** because what we are going to compute are facet ranges
+* **Queries** because instead of indicating the target attribute in request (by means of facet.range parameter), this kind of faceting requires a facet.range.q which is a query (by default parsed by the Solr Query Parser) that selects the objects (i.e. the "o" attribute) of all matching triples (i.e. SolrDocument instances) and then calculates the ranges on them.  
+
+In this way, we can issue a request like this:
+
+```Java
+facet.range.q=p:<http://a.b.c#start_year>
+facet.range.start=2000
+facet.range.end=2010
+facet.range.gap=1
+```
+or like this
+```Java
+facet.range.q=p:<http://c.d.e#release_date>
+facet.range.start=2000-01-10T17:00:00Z
+facet.range.end=2010-01-10T17:00:00Z
+facet.range.gap=+1MONTH
+```
+You can also have more than one _facet.range.q_ parameter. In this case the facet response will look like this:   
+```xml
+<lst name="facet_ranges">
+    <lst name="p:<http://a.b.c#start_year>">
+      <lst name="counts">
+          <int name="2000">3445</int>
+          <int name="2001">2862</int>
+          <int name="2002">2776</int>
+          <int name="2003">2865</int>
+          ...
+       </lst>
+       <int name="gap">1</int>
+       <int name="start">2000</int>
+       <int name="end">2010</int>
+    </lst>
+    <lst name="p:<http://c.d.e#release_date>">
+      <lst name="counts">
+          <int name="2000-03-29T17:06:02Z">2516</int>
+          <int name="2001-04-03T21:30:00Z">1272</int>
+          ...
+       </lst>       <int name="gap">+1YEAR</int>
+       <int name="start">2000-01-10T17:00:00Z</int>
+       <int name="end">2010-01-10T17:00:00Z</int>
+    </lst>
+    ... 
+```
     
 [1] https://cwiki.apache.org/confluence/display/solr/Faceting   
 [2] https://wiki.apache.org/solr/SolrFacetingOverview 
