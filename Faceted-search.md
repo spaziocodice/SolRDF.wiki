@@ -60,9 +60,9 @@ The following table illustrates a comparison between Solr and SolRDF faceting ca
 |----|----|---|    
 |Facet Fields|Facet Fields| N.A.|   
 |Facet Queries|| N.A.|
-| |Facet Fields Queries|[#47](/agazzarini/SolRDF/issues/47) (Not yet committed in master)|   
+| |Facet Objects Queries|[#47](/agazzarini/SolRDF/issues/47) (Not yet committed in master)|   
 |Facet Ranges|| N.A.|
-||Facet Ranges Queries|[#28](/agazzarini/SolRDF/issues/28) (Not yet committed in master)|      
+||Facet Objects Ranges Queries|[#28](/agazzarini/SolRDF/issues/28) (Not yet committed in master)|      
     
 The next sections will describe and detail the several kinds of faceting capabilities of SolRDF.    
 
