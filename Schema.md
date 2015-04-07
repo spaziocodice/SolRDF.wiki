@@ -39,14 +39,15 @@ A tuple identity is a unique identifier that is assigned to each incoming tuple.
 ```xml
 <updateRequestProcessorChain name="dedupe"> 
    <processor class="solr.processor.SignatureUpdateProcessorFactory"> 
-   <bool name="enabled">true</bool> 
-			<str name="signatureField">id</str> 
-			<bool name="overwriteDupes">false</bool> 
-			<str name="fields">s,p,o,c</str>
-			<str name="signatureClass">solr.processor.Lookup3Signature</str> </processor> 
-			<processor class="solr.LogUpdateProcessorFactory" /> 
-			<processor class="solr.RunUpdateProcessorFactory" /> 
-	</updateRequestProcessorChain>
+      <bool name="enabled">true</bool> 
+      <str name="signatureField">id</str> 
+      <bool name="overwriteDupes">false</bool> 
+      <str name="fields">s,p,o,c</str>
+      <str name="signatureClass">solr.processor.Lookup3Signature</str> 
+   </processor> 
+   <processor class="solr.LogUpdateProcessorFactory" /> 
+   <processor class="solr.RunUpdateProcessorFactory" /> 
+</updateRequestProcessorChain>
 ``` 
 
 The identity field, which is called, not surprisingly, "id", is computed from all compounding members of the tuple (s,p,o,c). That makes sure that two tuples representing the same assertion will get the same identifier and therefore won't result in a duplicate statement.     
