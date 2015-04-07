@@ -327,6 +327,8 @@ Note in the response the aliases instead of the full queries:
     </lst>
     ... 
 ```
-
+   
+-------------------------------------------------
+   
 [1] https://cwiki.apache.org/confluence/display/solr/Faceting   
 [2] https://wiki.apache.org/solr/SolrFacetingOverview 
