@@ -32,8 +32,13 @@ http://localhost:8080/solr/store/update/bulk?commit=true
 &update.contentType=application/n-triples
 &stream.file=/tmp/solrdf-download/solrdf/src/test/resources/sample-data/bsbm-generated-dataset.nt
 ```
-This is an example with the bundled sample data. If you have a file somehere (i.e. remotely) you can use the _stream.url_ parameter to indicate the file URL.    
+This is an example with the bundled sample data. If you have a file somehere (i.e. remotely) you can use the _stream.url_ parameter to indicate the file URL. For example:  
 
+```
+http://localhost:8080/solr/store/update/bulk?commit=true
+&update.contentType=application/rdf%2Bxml
+&stream.url=http://ec.europa.eu/eurostat/ramon/rdfdata/countries.rdf
+```
 ## Command line
 Open a shell and type the following
 ```
