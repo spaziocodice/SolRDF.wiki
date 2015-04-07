@@ -1,15 +1,18 @@
 # Get me up and running
-This page will guide you through the SolRDF quick installation. 
+
+## If you don't have Solr installed
 I assume you already have **Java** (7), **Maven** (3.x) and **git** on your system.
 
-1. Checkout the project 
-Open a new shell and type the following:
+#### Checkout the project    
+Open a new shell and type the following:   
 
 ```
 # cd /tmp
 # git clone https://github.com/agazzarini/SolRDF.git solrdf-download
 ```  
-2. Build and run SolrRDF
+
+#### Build and run SolrRDF    
+
 ```
 # cd solrdf-download/solrdf
 # mvn clean package cargo:run
@@ -21,6 +24,28 @@ At the end you should see sheomething like this:
 [INFO] Press Ctrl-C to stop the container...
 ``` 
 [SolRDF](http://127.0.0.1:8080/solr/#/store) is up and running! 
+
+## If you already have Solr installed    
+I assume you already have **Java** (7) and **Apache Solr** (4.8.x - 4.10.x) on your system.
+
+#### Download the SolRDF home    
+Download from [here](https://github.com/agazzarini/SolRDF/blob/master/solrdf/download/solrdf-1.0.zip) a packaged and ready-to-use solr home. It includes configuration files and all required dependencies.
+
+#### Extract the downloaded archive    
+Let's suppose the extract directory is $EXTRACT_DIR, after extracing the archive, you will find a _solrdf_ directory within the $EXTRACT_DIR.
+
+#### Start Solr    
+Follow the standard procedure for starting Solr: open a new shell under the _example_ folder of the Solr installation and type:
+
+`> java -Dsolr.solr.home=$EXTRACT_DIR/solrdf -Dsolr.data.dir=/tmp/tmpdata -jar start.jar ` 
+
+Note I've used _/tmp/tmpdata_ as data directory. You may want to change that.   
+You should see sheomething like this:   
+```
+[INFO] Jetty 7.6.15.v20140411 Embedded started on port [8080]
+[INFO] Press Ctrl-C to stop the container...
+```   
+[SolRDF](http://127.0.0.1:8080/solr/#/store) is up and running!   
 
 # Add data   
 Now let's add some data. You can do that in one of the following ways: 
