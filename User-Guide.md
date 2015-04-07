@@ -197,6 +197,8 @@ A request that uses the HTTP POST method will add an RDF payload to a given grap
        --data-binary @/path/to/your/datafile.nt
 ```
     
+----------------------------------------------------   
+    
 [1] http://wiki.apache.org/solr/CommonQueryParameters      
 [2] https://wiki.apache.org/solr/SimpleFacetParameters   
 [3] http://www.w3.org/TR/sparql11-http-rdf-update
