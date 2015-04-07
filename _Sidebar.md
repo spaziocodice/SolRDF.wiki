@@ -14,7 +14,7 @@
 &nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;[2.4.2.3 Objects ranges queries] (Faceted search#facet-objects-ranges-queries)   
 [3. Developer Guide](Developer Guide)     
 &nbsp;&nbsp;[3.1 Solr Configuration] (Schema)  
-&nbsp;&nbsp;&nbsp;&nbsp;[3.1.1 Schema] (Schema)  
+&nbsp;&nbsp;&nbsp;&nbsp;[3.1.1 schema.xml] (Schema)  
 &nbsp;&nbsp;&nbsp;&nbsp;[3.1.2 solrconfig.xml] (Schema)    
 &nbsp;&nbsp;[3.3 Components] (Components)   
 &nbsp;&nbsp;&nbsp;&nbsp;[3.3.1 Stream Loader] (Stream Loader)   
