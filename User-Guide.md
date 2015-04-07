@@ -23,7 +23,19 @@ At the end you should see sheomething like this:
 [SolRDF](http://127.0.0.1:8080/solr/#/store) is up and running! 
 
 # Add data   
-Now let's add some data. Open a new shell and type the following
+Now let's add some data. You can do that in one of the following ways: 
+
+## Browser
+Open your favourite browser and type the follwing URL (line has been split for readability):
+```
+http://localhost:8080/solr/store/update/bulk?commit=true
+&update.contentType=application/n-triples
+&stream.file=/tmp/solrdf-download/solrdf/src/test/resources/sample-data/bsbm-generated-dataset.nt
+```
+This is an example with the bundled sample data. If you have a file somehere (i.e. remotely) you can use the _stream.url_ parameter to indicate the file URL.    
+
+## Command line
+Open a shell and type the following
 ```
 # curl -v http://localhost:8080/solr/store/update/bulk?commit=true \ 
   -H "Content-Type: application/n-triples" \
