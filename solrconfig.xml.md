@@ -68,7 +68,7 @@ Note the update chain has been customized with a dedupe _UpdateRequestProcessor_
   </lst>
 </requestHandler> 
 ```
-# SPARQL 1.1 Endpoint SearcHandler
+# SPARQL 1.1 Endpoint SearchHandler
 The _/sparql_ is a custom _SearchHandler_ that acts as a SPARQL 1.1 endpoint. It acts as a single endpoint facade, accepts SPARQL 1.1 requests and dispatches them among the two handlers described above (_/sparql-query_ and _/sparql-update_).   
 
 ```xml
@@ -79,6 +79,69 @@ The _/sparql_ is a custom _SearchHandler_ that acts as a SPARQL 1.1 endpoint. It
    </lst>
 </requestHandler>
 ```
+
+# SPARQL SearchComponent
+A subclass of SearchComponent for executing SPARQL 1.1 query (and update) requests. No special configuration needs to be done on this component, as it acts as a bridge / adapter between Jena and Solr worlds. 
+
+```xml
+<searchComponent name="sparql-query" class="org...SparqlSearchComponent"/>
+``` 
+
+# Facet SearchComponent
+In Hybrid mode, SolRDF mixes plain SPARQL results with Solr features, including pagination and faceted search. The standard FacetComponent has been subclassed in order to provide special features described in the Faceted Search section [8].   
+
+```xml
+<searchComponent name="facet" class="org...RDFacetComponent"/>
+``` 
+
+# Query parser
+The _sparql-query_ is a custom _QParserPlugin_: a factory that creates a query parser which is able to understand SPARQL 1.1. No special configuration needs to be done on this component, as it acts as a bridge / adapter between Jena and Solr worlds.
+
+```xml
+<queryParser name="sparql" class="org...SparqlQParserPlugin"/>
+```
+
+# Query response writer
+This is probably the most complex component in SolRDF. It manages the output of a given query execution, both in: 
+
+* RDF mode, where it outputs standard SPARQL results [e.g. 9, 10]
+* Hybrid mode, where Solr features like faceting and pagination are mixed with SPARQL results [11]
+
+The configuration allows to associate content-types with specific SPARQL query type (SELECT, CONSTRUCT, ASK). 
+
+```xml
+<queryResponseWriter name="hybrid" class="org.gazzax.labs.solrdf.response.HybridResponseWriter">
+	<lst name="content-types">
+		<!-- SELECT -->
+		<str name="111">
+                   application/sparql-results+xml,
+                   application/sparql-results+json,
+                   text/csv,
+                   text/plain,
+                   text/tab-separated-values
+                </str>
+		<!-- CONSTRUCT -->
+		<str name="222">
+                   application/rdf+xml,
+                   application/n-triples,
+                   text/turtles
+                </str>
+		<!-- DESCRIBE -->
+		<str name="333">
+                   application/rdf+xml,
+                   application/n-triples, 
+                   text/turtles</str>
+		<!-- ASK -->
+		<str name="444">
+                   text/csv,
+                   text/plain,
+                   text/tab-separated-values,
+                   application/sparql-results+xml,
+                   application/sparql-results+json
+                </str>
+	</lst>		
+</queryResponseWriter>
+```
 -------------------------------------------
 [1] [solconfig.xml](https://github.com/agazzarini/SolRDF/blob/master/solrdf/src/solr-home/store/conf/solrconfig.xml)   
 [2] https://wiki.apache.org/solr/SolrConfigXml     
@@ -86,6 +149,8 @@ The _/sparql_ is a custom _SearchHandler_ that acts as a SPARQL 1.1 endpoint. It
 [4] http://www.w3.org/TR/sparql11-query       
 [5] http://yonik.com/solr/paging-and-deep-paging  
 [6] http://www.w3.org/TR/sparql11-update    
-[7] https://github.com/agazzarini/SolRDF/wiki/Schema#identity
-
- 
+[7] https://github.com/agazzarini/SolRDF/wiki/Schema#identity   
+[8] https://github.com/agazzarini/SolRDF/wiki/Faceted%20search   
+[9] http://www.w3.org/TR/rdf-sparql-XMLres   
+[10] http://www.w3.org/TR/sparql11-results-json     
+[11] https://github.com/agazzarini/SolRDF/wiki/User%20Guide#hybrid-mode
