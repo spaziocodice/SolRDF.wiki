@@ -33,11 +33,11 @@ This is a _solr.SearchHandler_ that enables standard (e.g. lucene, dismax, edism
 </requestHandler>
 ```
 # SPARQL 1.1 Query SearchHandler
-The /sparql-query is a SearchHandler that accepts SPARQL queries.
+The _/sparql-query_ is a _solr.SearchHandler_ that accepts and executes SPARQL 1.1 queries [4].
 A couple of things about this handler:
 
 * Note that the most part of parameters are defined as invariants: that means SolRDF needs those settings. Specifically:  
-   * the _sort_ parameter is needed for internally using a deep paging iterator over search results [4]  
+   * the _sort_ parameter is needed for internally using a deep paging iterator over search results [5]  
    * the _defType_ parameter must be "sparql" as it indicates the SparqlQParser (described later)
    * the "hybrid" value of _wt_ parameter instantiates a specific _QueryResponseWriter_ that writes pure or hybrid SPARQL results
 * There's a _SearchComponent_ (under the "components" array) that is also called "sparql-query". This has nothing to do with this search handler, as it is the "Query" SearchComponent which is responsible to materially execute the SPARQL Query. Maybe one day I will call this component in a different way ;)
@@ -57,12 +57,24 @@ A couple of things about this handler:
 	</arr>		
 </requestHandler>
 ```
+# SPARQL 1.1 Update 
+The _/sparql-update_ is an _UpdateRequestHandler_ subclass that accepts and executes SPARQL 1.1 update commands [6].    
+Note the update chain has been customized with a dedupe _UpdateRequestProcessor_, as explained in the Schema [7] section. 
 
-  
-
+```xml
+<requestHandler name="/sparql-update" class="org.gazzax...RdfUpdateRequestHandler">
+  <lst name="defaults">
+     <str name="update.chain">dedupe</str>
+  </lst>
+</requestHandler> 
+```
 -------------------------------------------
 [1] [solconfig.xml](https://github.com/agazzarini/SolRDF/blob/master/solrdf/src/solr-home/store/conf/solrconfig.xml)   
 [2] https://wiki.apache.org/solr/SolrConfigXml     
-[3] https://github.com/agazzarini/SolRDF/issues/25      
-[4] http://yonik.com/solr/paging-and-deep-paging   
+[3] https://github.com/agazzarini/SolRDF/issues/25   
+[4] http://www.w3.org/TR/sparql11-query       
+[5] http://yonik.com/solr/paging-and-deep-paging  
+[6] http://www.w3.org/TR/sparql11-update    
+[7] https://github.com/agazzarini/SolRDF/wiki/Schema#identity
+
  
