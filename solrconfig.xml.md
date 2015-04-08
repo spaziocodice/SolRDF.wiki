@@ -68,6 +68,17 @@ Note the update chain has been customized with a dedupe _UpdateRequestProcessor_
   </lst>
 </requestHandler> 
 ```
+# SPARQL 1.1 Endpoint SearcHandler
+The _/sparql_ is a custom _SearchHandler_ that acts as a SPARQL 1.1 endpoint. It acts as a single endpoint facade, accepts SPARQL 1.1 requests and dispatches them among the two handlers described above (_/sparql-query_ and _/sparql-update_).   
+
+```xml
+<requestHandler name="/sparql" class="org.gazzax.....Sparql11SearchHandler">
+   <lst name="invariants">
+      <str name="s">/sparql-query</str>
+      <str name="u">/sparql-update</str>
+   </lst>
+</requestHandler>
+```
 -------------------------------------------
 [1] [solconfig.xml](https://github.com/agazzarini/SolRDF/blob/master/solrdf/src/solr-home/store/conf/solrconfig.xml)   
 [2] https://wiki.apache.org/solr/SolrConfigXml     
