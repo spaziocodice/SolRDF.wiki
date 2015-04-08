@@ -61,7 +61,7 @@ A couple of things about this handler:
   
 
 -------------------------------------------
-[1] https://github.com/agazzarini/SolRDF/blob/master/solrdf/src/solr-home/store/conf/solrconfig.xml  
+[1] [solconfig.xml](https://github.com/agazzarini/SolRDF/blob/master/solrdf/src/solr-home/store/conf/solrconfig.xml)   
 [2] https://wiki.apache.org/solr/SolrConfigXml     
 [3] https://github.com/agazzarini/SolRDF/issues/25      
 [4] http://yonik.com/solr/paging-and-deep-paging   
