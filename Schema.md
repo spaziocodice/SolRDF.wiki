@@ -28,11 +28,14 @@ On top of that, at index time, the object member of the incoming tuple, dependin
 <!-- numeric literals -->
 <fieldType name="numeric" class="solr.TrieDoubleField" precisionStep="8" positionIncrementGap="0"/>	
 <field name="o_n" type="numeric" indexed="true" stored="false" />
+```
+Additionaly, only if the object is a string literal and it has a language tag, then that value (the language) is indexed in the following field:    
 
+```xml
 <!-- (optional) language attribute for string literals -->
 <field name="o_lang" type="string" indexed="true" stored="false" />
-```
- 
+```  
+
 # Identity
 A tuple identity is a unique identifier that is assigned to each incoming tuple. It is computed at runtime by a _SignatureUpdateProcessor_ [2] that has been put in the middle of the update chain:
 
