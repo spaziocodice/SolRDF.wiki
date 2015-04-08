@@ -62,7 +62,7 @@ The _/sparql-update_ is an _UpdateRequestHandler_ subclass that accepts and exec
 Note the update chain has been customized with a dedupe _UpdateRequestProcessor_, as explained in the Schema [7] section. 
 
 ```xml
-<requestHandler name="/sparql-update" class="org.gazzax...RdfUpdateRequestHandler">
+<requestHandler name="/sparql-update" class="org...RdfUpdateRequestHandler">
   <lst name="defaults">
      <str name="update.chain">dedupe</str>
   </lst>
@@ -72,7 +72,7 @@ Note the update chain has been customized with a dedupe _UpdateRequestProcessor_
 The _/sparql_ is a custom _SearchHandler_ that acts as a SPARQL 1.1 endpoint. It acts as a single endpoint facade, accepts SPARQL 1.1 requests and dispatches them among the two handlers described above (_/sparql-query_ and _/sparql-update_).   
 
 ```xml
-<requestHandler name="/sparql" class="org.gazzax.....Sparql11SearchHandler">
+<requestHandler name="/sparql" class="org...Sparql11SearchHandler">
    <lst name="invariants">
       <str name="s">/sparql-query</str>
       <str name="u">/sparql-update</str>
