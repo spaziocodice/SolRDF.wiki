@@ -17,7 +17,8 @@ The _addHttpRequestToContext_ in the snippet above, which is absent (i.e. false)
 
 ```Java
 // request is an instance of SolrQueryRequest
-HttpServletRequest httpRequest = (HttpServletRequest) request.getContext().get("httpRequest");
+Map<Object,Object> context = request.getContext();
+HttpServletRequest httpRequest = (HttpServletRequest) context.get("httpRequest");
 String accept = httpRequest.getHeader(HttpHeaders.ACCEPT);
 ```
 (Continue)    
