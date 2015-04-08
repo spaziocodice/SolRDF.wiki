@@ -21,9 +21,48 @@ Map<Object,Object> ctx = request.getContext();
 HttpServletRequest httpRequest = (HttpServletRequest) ctx.get("httpRequest");
 String accept = httpRequest.getHeader(HttpHeaders.ACCEPT);
 ```
-(Continue)    
+# Standard SearchHandler   
+This is a _solr.SearchHandler_ that enables standard (e.g. lucene, dismax, edismax) queries on Solr. It isn't actually used in SolRDF components but I found it useful for debugging purposes (see issue #25 [3]). 
+```xml
+<requestHandler name="/solr-query" class="solr.SearchHandler">
+   <lst name="defaults">
+      <str name="echoParams">none</str>
+      <int name="rows">10</int>
+      <str name="wt">xml</str>
+   </lst>
+</requestHandler>
+```
+# SPARQL 1.1 Query SearchHandler
+The /sparql-query is a SearchHandler that accepts SPARQL queries.
+A couple of things about this handler:
+
+* Note that the most part of parameters are defined as invariants: that means SolRDF needs those settings. Specifically:  
+   * the _sort_ parameter is needed for internally using a deep paging iterator over search results [4]  
+   * the _defType_ parameter must be "sparql" as it indicates the SparqlQParser (described later)
+   * the "hybrid" value of _wt_ parameter instantiates a specific _QueryResponseWriter_ that writes pure or hybrid SPARQL results
+* There's a _SearchComponent_ (under the "components" array) that is also called "sparql-query". This has nothing to do with this search handler, as it is the "Query" SearchComponent which is responsible to materially execute the SPARQL Query. Maybe one day I will call this component in a different way ;)
+* The _facet_ component operates only in hybrid mode (SPARQL + Solr features). This is not the default _FacetComponent_ but instead a custom subclass
+
+```xml
+<requestHandler name="/sparql-query" class="solr.SearchHandler">
+	<lst name="invariants">
+		<str name="echoParams">none</str>
+		<str name="defType">sparql</str>
+		<str name="sort">id asc</str>
+		<str name="wt">hybrid</str>
+	</lst>
+	<arr name="components">
+		<str>sparql-query</str>
+		<str>facet</str>
+	</arr>		
+</requestHandler>
+```
+
+  
 
 -------------------------------------------
 [1] https://github.com/agazzarini/SolRDF/blob/master/solrdf/src/solr-home/store/conf/solrconfig.xml  
-[2] https://wiki.apache.org/solr/SolrConfigXml
+[2] https://wiki.apache.org/solr/SolrConfigXml     
+[3] https://github.com/agazzarini/SolRDF/issues/25      
+[4] http://yonik.com/solr/paging-and-deep-paging   
  
