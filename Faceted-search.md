@@ -60,7 +60,7 @@ The following table illustrates a comparison between Solr and SolRDF faceting ca
 |----|----|---|    
 |Facet Fields|Facet Fields| N.A.|   
 |Facet Queries|| N.A.|
-| |Facet Objects Queries|[#47](/agazzarini/SolRDF/issues/47) (Not yet committed in master)|   
+| |Facet Objects Queries|[#47](/agazzarini/SolRDF/issues/47)|   
 |Facet Ranges|| N.A.|
 ||Facet Objects Ranges Queries|[#28](/agazzarini/SolRDF/issues/28)|      
     
