@@ -15,6 +15,6 @@ For example
 
 The following table lists the whole message catalog. Being SolRDF a work in progress, this catalog is frequently updated.     
 
-CODE|LEVEL|MESSAGE|DESCRIPTION|ACTION    
-|---|---|----|---|----|    
-|00086|E|_Detected invalid facet ranges (low bound: %s, high bound: %s)_|The request contains invalid facet range query bounds (start and / or end).|Check the facet.range.start and facet.range.end parameters|
+CODE|LEVEL|MESSAGE|DESCRIPTION / ACTION    
+|---|---|----|--------|    
+|00086|E|_Detected invalid facet ranges (low bound: %s, high bound: %s)_|The request contains invalid facet range query bounds (start and / or end). Check the _facet.range.start_ and _facet.range.end_ parameters.  See [Range Faceting](https://github.com/agazzarini/SolRDF/wiki/Faceted%20search#facet-objects-ranges-queries) for more information.|
