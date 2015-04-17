@@ -4,10 +4,10 @@ Each message produced by SolRDF has the following format :
 
 Where :     
 
-* DATE is the date and time at which the message was added  
-* PRIORITY is the priority level. Could be one of the following : DEBUG, WARN, INFO, ERROR, FATAL 
-* MESSAGE-ID if : is the message unique identifier (e.g. SOLRDF-000086)
-* MESSAGE is the log message  
+* **DATE** is the date and time at which the message was added  
+* **PRIORITY** Could be one of the following : _DEBUG_, _WARN_, _INFO_, _ERROR_, _FATAL_ 
+* **MESSAGE-ID** : the message unique identifier (e.g. _SOLRDF-000086_)
+* **MESSAGE** the log message  
    
 For example    
 
