@@ -94,8 +94,6 @@ q=SELECT * WHERE {?s ?p ?o}
 ```
 ## Object Queries Faceting
 
-> Please have a look at the progress status of this feature in issue [#47](/agazzarini/SolRDF/issues/47)
-
 Facet field queries have basically the same meaning of facet fields: the only difference is that, instead on indicating a target field, faceting is always done on the **o**(bject) field, and you can indicate, with a query, which objects will be faceted. Some examples: 
 
 ###### Example 1: field faceting on publishers
@@ -193,7 +191,6 @@ The response in this case will be (note that each facet is now associated with t
 </lst>
 ```
 ## Object Range Queries Faceting
-> Please have a look at the progress status of this feature in issue [#28](/agazzarini/SolRDF/issues/28)
 
 Range faceting is described in the Solr Reference Guide [1] or in the Solr Wiki [2].  You can get this kind of facet on all fields that support range queries (e.g. dates and numerics).   
 A request like this:
