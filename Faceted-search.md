@@ -32,7 +32,7 @@ A "book" entity would be represented in the following way:
     dc:publisher "ABCD Publishing";
     ...
 ```
-A faceted search makes sense only when the target aggregation field or criteria leads to a literal value, a number, something that can be aggregated and classified. That's the reason you will see, in a traditional Solr schema that indexes books, a request like this:
+A faceted search makes sense only when the target aggregation field or criteria leads to a literal value, a number, something that can be aggregated. That's the reason you will see, in a traditional Solr schema that indexes books, a request like this:
 ```Java
 facet=true
 &facet.field=year
