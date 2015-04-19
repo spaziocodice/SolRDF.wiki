@@ -61,24 +61,26 @@ The following table illustrates a comparison between Solr and SolRDF faceting ca
 |Facet Fields|Facet Fields| N.A.|   
 |Facet Queries|| N.A.|
 | |Facet Object Queries|[#47](/agazzarini/SolRDF/issues/47)|   
-|Facet Ranges|| N.A.|
-||Facet Object Range Queries|[#28](/agazzarini/SolRDF/issues/28)|      
+|Range Faceting|| N.A.|
+||Object Range Queries Faceting|[#28](/agazzarini/SolRDF/issues/28)|      
+|Pivot Faceting|| Not yet planned|
+|Interval Faceting|| Not yet planned|
     
-The next sections will describe and detail the several kinds of faceting capabilities of SolRDF.    
+The next sections will describe and detail the several kinds of faceting available in SolRDF.    
 
 ## Facet Fields   
 Traditional field faceting is supported on SolRDF: you can have a field (remember: **s**,**p**,**o** or **c**) to be treated as a facet by means of the _facet.field_ parameter. All other parameters described in the Solr Reference Guide [1] are supported. Some examples:    
 
 ###### Example 1: field faceting on predicates with a minimum count of 1 
 ```java
-q=SELECT * WHERE {?s ?p ?o}  
+q=SELECT * WHERE { ?s ?p ?o }  
 &facet=true  
 &facet.field=p  
 &facet.mincount=1    
 ```
 ###### Example 2: field faceting on subjects and predicates with a different minimum count  
 ```java
-q=SELECT * WHERE {?s ?p ?o}  
+q=SELECT * WHERE { ?s ?p ?o }  
 &facet=true  
 &facet.field=p  
 &facet.field=s  
@@ -87,14 +89,14 @@ q=SELECT * WHERE {?s ?p ?o}
 ```
 ###### Example 2: field faceting on predicates with a prefix (Dublin Core namespace) and minimum count constraints 
 ```java
-q=SELECT * WHERE {?s ?p ?o}
+q=SELECT * WHERE { ?s ?p ?o }
 &facet=true  
 &facet.field=p  
 &facet.prefix=<http://purl.org/dc/elements/1.1  
 ```
 ## Object Queries Faceting
 
-Facet field queries have basically the same meaning of facet fields: the only difference is that, instead on indicating a target field, faceting is always done on the **o**(bject) field, and you can indicate, with a query, which objects will be faceted. Some examples: 
+Facet field queries have basically the same meaning of facet fields: the only difference is that, instead on indicating a target field, faceting is always done on the **o**(bject) field, and you can indicate, with a query, what are the objects that will be faceted. Some examples: 
 
 ###### Example 1: field faceting on publishers
 ```java
@@ -138,7 +140,6 @@ q=SELECT * WHERE {?s ?p ?o}
 &facet.field.q=p:<http://purl.org/dc/elements/1.1/creator> 
 &facet.field.q=p:<http://purl.org/dc/elements/1.1/language>  
 ```
-
 
 In this case you will get a facet for each query, keyed using the query itself: 
 
