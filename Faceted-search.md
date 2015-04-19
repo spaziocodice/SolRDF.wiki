@@ -24,7 +24,7 @@ The holding schema, which is described better in a [dedicated section](Schema) o
 <!-- Object -->
 <field name="o" .../>
 ```
-A "book" entity would be represented in the following way:
+A "book" entity would be represented, in RDF, in the following way:
 ```
 <#xyz>
     dc:title "La Divina Commedia" ;   
