@@ -60,9 +60,9 @@ The following table illustrates a comparison between Solr and SolRDF faceting ca
 |----|----|---|    
 |Facet Fields|Facet Fields| N.A.|   
 |Facet Queries|| N.A.|
-| |Facet Objects Queries|[#47](/agazzarini/SolRDF/issues/47)|   
+| |Facet Object Queries|[#47](/agazzarini/SolRDF/issues/47)|   
 |Facet Ranges|| N.A.|
-||Facet Objects Ranges Queries|[#28](/agazzarini/SolRDF/issues/28)|      
+||Facet Object Range Queries|[#28](/agazzarini/SolRDF/issues/28)|      
     
 The next sections will describe and detail the several kinds of faceting capabilities of SolRDF.    
 
@@ -92,7 +92,7 @@ q=SELECT * WHERE {?s ?p ?o}
 &facet.field=p  
 &facet.prefix=<http://purl.org/dc/elements/1.1  
 ```
-## Facet Objects Queries
+## Object Queries Faceting
 
 > Please have a look at the progress status of this feature in issue [#47](/agazzarini/SolRDF/issues/47)
 
@@ -192,7 +192,7 @@ The response in this case will be (note that each facet is now associated with t
  </lst>
 </lst>
 ```
-## Facet Objects Ranges Queries
+## Object Range Queries Faceting
 > Please have a look at the progress status of this feature in issue [#28](/agazzarini/SolRDF/issues/28)
 
 Range faceting is described in the Solr Reference Guide [1] or in the Solr Wiki [2].  You can get this kind of facet on all fields that support range queries (e.g. dates and numerics).   
