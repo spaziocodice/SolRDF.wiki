@@ -105,7 +105,7 @@ q=SELECT * WHERE {?s ?p ?o}
 &facet.field.q=p:<http://purl.org/dc/elements/1.1/publisher>
 &facet  
 ```
-###### Example 2: field faceting on names (authors and contributors)
+###### Example 2: field faceting on names (authors or contributors)
 
 ```java
 q=SELECT * WHERE {?s ?p ?o}
