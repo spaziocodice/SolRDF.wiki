@@ -1,0 +1,1 @@
+TBD: summary of SolRDF standalone capabilities in terms of indexing and querying
