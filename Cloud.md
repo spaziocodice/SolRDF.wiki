@@ -1,0 +1,1 @@
+TBD: description SolRDF cloud capabilities in terms of distributed indexing and querying capabilities
