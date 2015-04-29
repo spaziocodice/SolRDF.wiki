@@ -55,4 +55,4 @@ CODE|MESSAGE|DESCRIPTION / ACTION
 |00098|New Bulk Loader registry entry: %s => %s|Informs about a new association (between a content type and a Quads / Triples Loader) that has been registered on the Update Handler.|
 
 # Informational messages
-No message is 
+No message in this section
