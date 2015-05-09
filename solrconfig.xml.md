@@ -51,12 +51,25 @@ A couple of things about this handler:
 		<str name="sort">id asc</str>
 		<str name="wt">hybrid</str>
 	</lst>
+        <lst name="defaults">
+	   <!--  
+             Default query value for Hybrid mode.
+           -->
+           <str name="dfhq">SELECT * WHERE { ?s ?p ?o }</str>
+        </lst>		
 	<arr name="components">
 		<str>sparql-query</str>
 		<str>facet</str>
 	</arr>		
 </requestHandler>
 ```
+As you can see a new parameter called _dfhq_ has been introduced for declaring a default query when SolRDF is running in hybrid mode. Although the standard parameter "q" (or "query") can be used, keep in mind that it will act as a default query for both modes (RDF and Hybrid), and depending on the context, that couldn't be what you want: for instance, imagine a default "q" value of   
+
+```
+SELECT * WHERE {?s ?p ?o }
+```
+There won't be any problem at all with the Hybrid mode, as the query results are paginated. Instead, with plain RDF mode that will end in a huge result-set. While this could be an expected result, remember that this "select all" query will be executed also if a client simply forgets the query in the HTTP request.   
+
 # SPARQL 1.1 Update 
 The _/sparql-update_ is an _UpdateRequestHandler_ subclass that accepts and executes SPARQL 1.1 update commands [6].    
 Note the update chain has been customized with a dedupe _UpdateRequestProcessor_, as explained in the Schema [7] section. 
