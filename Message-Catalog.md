@@ -36,7 +36,7 @@ CODE|MESSAGE|DESCRIPTION / ACTION
 |00089|Unable to range facet on field %s (not a Trie Double or Date Field).| Shouldn't never occur because the target field is internally and automatically selected. Did you change the SolRDF [Schema](Schema)?| 
 |00091|Query or QueryExecution cannot be null.|A request didn't produce any SPARQL Query or execution. This is an internal system error. Check your logs, the stacktrace should give a clear explanation of what happened. 
 |00095|Unsupported / Unknown Content-type: %s|The request contains an unsupported or unknown content-type.|
-|00099|Invalid (empty or null) query.|The SPARQL 1.1 Update handler received a request without a valid query. Check your request.|
+|00099|Invalid update request: %s|The SPARQL 1.1 Update handler received an invalid update request. The message also contains the invalid value.|   
 |00100|Invalid facet method %s for facet object query %s|An invalid _facet.method_ for a given query has been specified in request.|
 |00101|facet.prefix is not supported on numeric types.|The _facet.prefix_ parameter cannot be applied to facet object queries that select a numeric object.|
 |00102|Unable to compute facets for object query %s on field %s.|An error has occurred while computing facets for a given query. Check your logs, the stacktrace should give a clear explanation of what happened. |
@@ -53,6 +53,14 @@ CODE|MESSAGE|DESCRIPTION / ACTION
 |00096|Incoming stream with Content-type %s has been associated with %s|Informs about the association between the incoming stream and an appropriate Triples or Quads loader.|
 |00097|New Bulk Loader registry entry: %s => %s|Informs about a new association (between a content type and a Quads / Triples Loader) that has been registered on the Bulk Loader.|
 |00098|New Bulk Loader registry entry: %s => %s|Informs about a new association (between a content type and a Quads / Triples Loader) that has been registered on the Update Handler.|
+|00104|Incoming SPARQL Update request with URL-encoded parameters.|A new Update (URL-encoded) request as been received on SPARQL Update Handler|   
+|00105|Value of update parameter is %s|The message prints out the value of the update parameter, containing the update request|
+|00106|Applying the incoming Update Request to Graph %s|For each graphUri indicated in the request, this message inform about the execution of the current update request on that graph.|
+|00107|Applying the incoming Update Request to the default Graph|If no target graph has been specified, then the (update) request will be targeted to the default graph.|
+|00108|Incoming SPARQL Update request using POST directly|A new Update (not encoded) request as been received on SPARQL Update Handler|  
+
+
+
 
 # Informational messages
 No message in this section
