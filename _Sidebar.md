@@ -3,9 +3,9 @@
 &nbsp;&nbsp;[2.1 Get me up and running] (User Guide#get-me-up-and-running)  
 &nbsp;&nbsp;[2.2 Add Data] (User Guide#add-data)  
 &nbsp;&nbsp;[2.3 RDF Mode] (RDF Mode)   
-&nbsp;&nbsp;&nbsp;&nbsp;[2.3.1 SPARQL 1.1 Protocol] 
-&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;[2.3.1.1 Query] 
-&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;[2.3.1.2 Update] 
+&nbsp;&nbsp;&nbsp;&nbsp;[2.3.1 SPARQL 1.1 Protocol]()       
+&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;[2.3.1.1 Query]()   
+&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;[2.3.1.2 Update]()    
 &nbsp;&nbsp;&nbsp;&nbsp;[2.3.3 Graph Store Protocol] (User Guide#pseudo-graph-store-http-protocol-support)   
 &nbsp;&nbsp;[2.4 Hybrid mode] (User Guide#hybrid-mode)    
 &nbsp;&nbsp;&nbsp;&nbsp;[2.4.1 Querying] (Query)   
