@@ -29,7 +29,7 @@ At the end you should see sheomething like this:
 I assume you already have **Java** (7) and **Apache Solr** (4.8.x - 4.10.x) on your system.
 
 #### Download the SolRDF home    
-Download from [here](https://github.com/agazzarini/SolRDF/blob/master/solrdf/download/solrdf-1.0.zip) a packaged and ready-to-use solr home. It includes configuration files and all required dependencies.
+Download from [here](https://dl.dropboxusercontent.com/u/10110651/solrdf/solrdf-1.0.zip) a packaged and ready-to-use solr home. It includes configuration files and all required dependencies.
 
 #### Extract the downloaded archive    
 Let's suppose the extract directory is $EXTRACT_DIR, after extracing the archive, you will find a _solrdf_ directory within the $EXTRACT_DIR.
