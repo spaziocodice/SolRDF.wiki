@@ -18,6 +18,8 @@ Open a new shell and type the following:
 2. Build and run SolrRDF
 ```
 # cd solrdf-download/solrdf
+# mvn clean install
+# cd solrdf-integration-tests
 # mvn clean package cargo:run
 ```
 The very first time you run this command a lot of things will be downloaded, Solr included.
