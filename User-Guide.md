@@ -55,7 +55,7 @@ Open your favourite browser and type the follwing URL (line has been split for r
 ```
 http://localhost:8080/solr/store/update/bulk?commit=true
 &update.contentType=application/n-triples
-&stream.file=/tmp/solrdf-download/solrdf/src/test/resources/sample-data/bsbm-generated-dataset.nt
+&stream.file=/tmp/solrdf-download/solrdf/solrdf-integration-tests/src/test/resources/sample-data/bsbm-generated-dataset.nt
 ```
 This is an example with the bundled sample data. If you have a file somehere (i.e. remotely) you can use the _stream.url_ parameter to indicate the file URL. For example:  
 
