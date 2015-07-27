@@ -27,7 +27,7 @@
 &nbsp;&nbsp;&nbsp;&nbsp;[3.3.2 Query Parser] (Query Parser)   
 &nbsp;&nbsp;&nbsp;&nbsp;[3.3.3 Search Component] (Search Component)   
 &nbsp;&nbsp;&nbsp;&nbsp;[3.3.4 Facet Component] (Facet Component)   
-&nbsp;&nbsp;&nbsp;&nbsp;[3.3.5 Response Writer] (Response Writer) 
-[4. Continuous Integration] 
+&nbsp;&nbsp;&nbsp;&nbsp;[3.3.5 Response Writer] (Response Writer)      
+[4. Continuous Integration] (Continuous Integration)
 [5. Roadmap] (Roadmap)  
 [6. Mailing lists] (Mailing lists)    
