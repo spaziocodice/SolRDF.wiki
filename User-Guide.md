@@ -90,6 +90,8 @@ Or
 
 ```
 # Hybrid mode
+> The Hybrid mode has been temporarily disabled as there are some issues that need to be fixed
+
 If the request contains a valid SPARQL query and at least one of the parameters listed below, SolRDF switches in a so-called "Hybrid" mode. That enables a set of interesting features like results pagination (without using the LIMIT keyword) and faceting (on the overall results of the SPARQL query).  
 
 Parameter | Description | Reference
