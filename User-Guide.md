@@ -1,7 +1,13 @@
 # Get me up and running
+This section provides instructions for running SolRDF. We divided the section in two different parts because the different architecture introduced with Solr 5. Prior to that (i.e. Solr 4.x) Solr was distributed as a JEE web application and therefore, being SolRDF a Maven project, you could use Maven for starting up a live instance without downloading Solr (Maven would do that for you, behind the scenes). 
 
-## If you don't have Solr installed
-I assume you already have **Java** (7), **Maven** (3.x) and **git** on your system.
+Solr 5 is now delivered as a standalone jar and therefore the SolRDF installation is different; it requires some manual steps in order to deploy configuration files and libraries within an external Solr (which needs to be downloaded separately).    
+
+### SolRDF (current version)
+TBD: instructions for the current version (Solr 5.x)
+
+### SolRDF 1.0
+If you're using Solr 4.x, you can point to the solrdf-1.0 branch and use the automatic procedure described below for downloading, installing and run it. There's no need to download Solr, as Maven will do that for you.
 
 #### Checkout the project    
 Open a new shell and type the following:   
@@ -20,7 +26,7 @@ Open a new shell and type the following:
 # mvn clean package cargo:run
 ```
 The very first time you run this command a lot of things will be downloaded, Solr included.
-At the end you should see sheomething like this:
+At the end you should see something like this:
 ```
 [INFO] Jetty 7.6.15.v20140411 Embedded started on port [8080]
 [INFO] Press Ctrl-C to stop the container...
