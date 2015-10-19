@@ -1,3 +1,5 @@
+> The Hybrid mode has been temporarily disabled as there are some issues that need to be fixed
+
 _"Faceted search, also called faceted navigation or faceted browsing, is a technique for accessing information organized according to a faceted classification system, allowing users to explore a collection of information by applying multiple filters."_      
 _(Source: Wikipedia)_
 
