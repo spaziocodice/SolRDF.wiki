@@ -3,10 +3,57 @@ This section provides instructions for running SolRDF. We divided the section in
 
 Solr 5 is now delivered as a standalone jar and therefore the SolRDF installation is different; it requires some manual steps in order to deploy configuration files and libraries within an external Solr (which needs to be downloaded separately).    
 
-### SolRDF (current version)
-TBD: instructions for the current version (Solr 5.x)
+### SolRDF 1.1 (Solr 5.x)
+First, you need Java 8, Apache Maven and Apache Solr installed on your machine.
+Open a new shell and type the following:     
 
-### SolRDF 1.0
+```
+# cd /tmp
+# git clone https://github.com/agazzarini/SolRDF.git solrdf-download
+```  
+#### Build and run SolrRDF    
+
+```
+# cd solrdf-download/solrdf
+# mvn clean install
+# cd solrdf-integration-tests
+# mvn clean package cargo:run
+```
+At the end of the build, after seeing
+
+```
+[INFO] ------------------------------------------------------------------------
+[INFO] Reactor Summary:
+[INFO] 
+[INFO] Solr RDF plugin .................... SUCCESS [  3.151 s]
+[INFO] solrdf-core ........................ SUCCESS [ 10.191 s]
+[INFO] solrdf-client ...................... SUCCESS [  3.554 s]
+[INFO] solrdf-integration-tests ........... SUCCESS [ 14.910 s]
+[INFO] --------------------------------------------------------
+[INFO] BUILD SUCCESS
+[INFO] --------------------------------------------------------  
+[INFO] Total time: 32.065 s
+[INFO] Finished at: 2015-10-20T14:42:09+01:00
+[INFO] Final Memory: 43M/360M
+```
+
+you can find the solr-home directory, with everything required for running SolRDF, under the 
+
+```
+/tmp/solr/solrdf-download/solrdf/solrdf-integration-tests/target/solrdf-integration-tests-1.1-dev/solrdf
+```
+We refer to this directory as $SOLR_HOME. 
+At this point, open a shell under the _bin_ folder of your Solr and type:
+
+```
+> ./solr -p 8080 -s /work/workspaces/solrdf/solrdf/solrdf/solrdf-integration-tests/target/solrdf-integration-tests-1.0-dev/solrdf -a "-Dsolr.data.dir=/work/data/solrdf"
+
+Waiting to see Solr listening on port 8080 [/]  
+Started Solr server on port 8080 (pid=10934). Happy searching!
+
+```
+
+### SolRDF 1.0 (Solr 4.x)
 If you're using Solr 4.x, you can point to the solrdf-1.0 branch and use the automatic procedure described below for downloading, installing and run it. There's no need to download Solr, as Maven will do that for you.
 
 #### Checkout the project    
@@ -32,28 +79,6 @@ At the end you should see something like this:
 [INFO] Press Ctrl-C to stop the container...
 ``` 
 [SolRDF](http://127.0.0.1:8080/solr/#/store) is up and running! 
-
-## If you already have Solr installed    
-I assume you already have **Java** (7) and **Apache Solr** (4.8.x - 4.10.x) on your system.
-
-#### Download the SolRDF home    
-Download from [here](https://dl.dropboxusercontent.com/u/10110651/solrdf/solrdf-1.0.zip) a packaged and ready-to-use solr home. It includes configuration files and all required dependencies.
-
-#### Extract the downloaded archive    
-Let's suppose the extract directory is $EXTRACT_DIR, after extracing the archive, you will find a _solrdf_ directory within the $EXTRACT_DIR.
-
-#### Start Solr    
-Follow the standard procedure for starting Solr: open a new shell under the _example_ folder of the Solr installation and type:
-
-`> java -Dsolr.solr.home=$EXTRACT_DIR/solrdf -Dsolr.data.dir=/tmp/tmpdata -jar start.jar ` 
-
-Note I've used _/tmp/tmpdata_ as data directory. You may want to change that.   
-You should see sheomething like this:   
-```
-[INFO] Jetty 7.6.15.v20140411 Embedded started on port [8080]
-[INFO] Press Ctrl-C to stop the container...
-```   
-[SolRDF](http://127.0.0.1:8080/solr/#/store) is up and running!   
 
 # Add data   
 Now let's add some data. You can do that in one of the following ways: 
