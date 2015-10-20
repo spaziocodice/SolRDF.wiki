@@ -22,7 +22,7 @@ Open a new shell and type the following:
 At the end of the build, after seeing
 
 ```
-[INFO] ------------------------------------------------------------------------
+[INFO] --------------------------------------------------------
 [INFO] Reactor Summary:
 [INFO] 
 [INFO] Solr RDF plugin .................... SUCCESS [  3.151 s]
@@ -46,7 +46,7 @@ We refer to this directory as $SOLR_HOME.
 At this point, open a shell under the _bin_ folder of your Solr and type:
 
 ```
-> ./solr -p 8080 -s /work/workspaces/solrdf/solrdf/solrdf/solrdf-integration-tests/target/solrdf-integration-tests-1.0-dev/solrdf -a "-Dsolr.data.dir=/work/data/solrdf"
+> ./solr -p 8080 -s $SOLR_HOME -a "-Dsolr.data.dir=/work/data/solrdf"
 
 Waiting to see Solr listening on port 8080 [/]  
 Started Solr server on port 8080 (pid=10934). Happy searching!
