@@ -18,7 +18,7 @@
 &nbsp;&nbsp;&nbsp;&nbsp;[2.6.2 SolrCloud] (Cloud)    
 &nbsp;&nbsp;[2.6 Message Catalog] (Message Catalog)      
 [3. Developer Guide](Developer Guide)    
-&nbsp;&nbsp;[3.1 Development Environment] (IDE)  
+&nbsp;&nbsp;[3.1 Development Environment] (Integrated-Development-Environment)  
 &nbsp;&nbsp;[3.2 (Java) Client API] (Java-Client-API)  
 &nbsp;&nbsp;[3.3 Solr Configuration] (Schema)  
 &nbsp;&nbsp;&nbsp;&nbsp;[3.3.1 schema.xml] (Schema)  
