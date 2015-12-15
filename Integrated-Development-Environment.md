@@ -60,13 +60,13 @@ _Debug as >> JUnit Test_
 As part of the test execution Solr will be (downloaded and) started. You should see something like this in the console:
 
 ```
-13:37:03,244 INFO  Looking for old index directories to cleanup for core store in /tmp/.../store/data/
-13:37:03,340 INFO  no updateRequestProcessorChain defined as default, creating implicit default
-13:37:03,381 INFO  Using default statsCache cache: org.apache.solr.search.stats.LocalStatsCache
-13:37:03,394 INFO  Hard AutoCommit: if uncommited for 15000ms;
+13:37 INFO  Looking for old index directories to cleanup for core store in /tmp/.../store/data/
+13:37 INFO  no updateRequestProcessorChain defined as default, creating implicit default
+13:37 INFO  Using default statsCache cache: org.apache.solr.search.stats.LocalStatsCache
+13:37 INFO  Hard AutoCommit: if uncommited for 15000ms;
 ...
-13:37:03,396 INFO  newest commit generation = 1
-13:37:03,422 INFO  [store] Registered new searcher Searcher@4b6c3178[store] 
+13:37 INFO  newest commit generation = 1
+13:37 INFO  [store] Registered new searcher Searcher@4b6c3178[store] 
 ```
 At this point SolRDF is running in debug mode, so that means you can index, search and put some breakpoints somewhere (in SolRDF or in Solr classes)  
 
