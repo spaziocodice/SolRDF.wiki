@@ -1,5 +1,5 @@
 [1. Introduction] (Home)  
-[2. User Guide](User Guide)    
+[2. User Guide] (User Guide)    
 &nbsp;&nbsp;[2.1 Get me up and running] (User Guide#get-me-up-and-running)  
 &nbsp;&nbsp;[2.2 Add Data] (User Guide#add-data)  
 &nbsp;&nbsp;[2.3 RDF Mode] (RDF Mode)   
