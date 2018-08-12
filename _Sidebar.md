@@ -1,6 +1,6 @@
 [1. Introduction](Home)  
 [2. User Guide](User%20Guide)    
-&nbsp;&nbsp;[2.1 Get me up and running] (User%20Guide#get-me-up-and-running)  
+&nbsp;&nbsp;[2.1 Get me up and running](User%20Guide#get-me-up-and-running)  
 &nbsp;&nbsp;[2.2 Add Data] (User%20Guide#add-data)  
 &nbsp;&nbsp;[2.3 RDF Mode] (RDF%20Mode)   
 &nbsp;&nbsp;&nbsp;&nbsp;[2.3.1 SPARQL 1.1 Protocol](SPARQL-1.1-Protocol)       
